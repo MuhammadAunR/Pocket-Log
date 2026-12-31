@@ -1,5 +1,7 @@
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-native';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function AddExpenseScreen() {
 
@@ -15,7 +17,7 @@ export default function AddExpenseScreen() {
     setFormData({ ...formData, category: cat })
   }
 
-  const handleSaveExpense = () => {
+  const handleSaveExpense = async () => {
     if (!formData.expense.trim()) {
       setInputValidation('expense')
       return
@@ -28,11 +30,37 @@ export default function AddExpenseScreen() {
       setcategoryValidation(true)
       return
     }
-    setFormData({
-      expense: '',
-      price: '',
-      category: ''
-    })
+    try {
+
+      // Creat new expense with id and date
+      const newExpense = {
+        id: Date.now().toString(),
+        expense: formData.expense,
+        price: formData.price,
+        category: formData.category,
+        date: new Date().toLocaleDateString()
+      }
+
+      // Get existing expenses from phone storage and parse it
+      const existingData = await AsyncStorage.getItem("expenses")
+      const expensesList = existingData ? JSON.parse(existingData) : []
+
+      // Add newly created expense at top of the exisiting list of expenses
+      const updatedList = [newExpense, ...expensesList]
+      await AsyncStorage.setItem('expenses', JSON.stringify(updatedList))
+      alert('Saved')
+      router.push('/')
+
+    } catch (error) {
+      console.log('Error saving expense', error)
+      alert('Try again')
+    } finally {
+      setFormData({
+        expense: '',
+        price: '',
+        category: ''
+      })
+    }
   }
 
   useEffect(() => {
