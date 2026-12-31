@@ -1,16 +1,16 @@
-import { StyleSheet, Text, View } from "react-native";
 import { MaterialIcons } from '@expo/vector-icons';
+import { StyleSheet, Text, View } from "react-native";
 
-export default function ExpenseCard() {
+export default function ExpenseCard({ item, handleDeleteExpense }) {
     return (
         <View style={styles.container}>
             <View style={{ gap: 5 }}>
-                <Text style={{ fontSize: 18, fontWeight: "500" }}>Expense name</Text>
-                <Text style={{ fontSize: 16 }}>Category</Text>
+                <Text style={{ fontSize: 18, fontWeight: "500" }}>{item.expense}</Text>
+                <Text style={{ fontSize: 16 }}>{item.category}</Text>
             </View>
             <View style={{ alignItems: 'flex-end', gap: 5 }}>
-                <Text style={{ fontSize: 18, fontWeight: "500" }}>Price</Text>
-                <MaterialIcons name="delete" size={20} color="red" />
+                <Text style={{ fontSize: 18, fontWeight: "500" }}>Rs. {item.price}</Text>
+                <MaterialIcons name="delete" size={20} color="red" onPress={() => handleDeleteExpense(item.id)} />
             </View>
         </View>
     )

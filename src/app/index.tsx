@@ -1,7 +1,36 @@
-import { router } from "expo-router";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
+import { FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import ExpenseCard from '../../components/ExpenseCard';
 
 export default function Index() {
+
+  const [expenses, setExpenses] = useState<any[]>([])
+
+  useFocusEffect(
+    useCallback(() => {
+      const loadExpenses = async () => {
+        try {
+          const savedData = await AsyncStorage.getItem("expenses");
+          if (savedData) {
+            setExpenses(JSON.parse(savedData));
+          }
+        } catch (error) {
+          console.log("Error loading data:", error);
+        }
+      };
+
+      loadExpenses();
+    }, [])
+  );
+
+  const handleDeleteExpense = async (id: string) => {
+    const remainingExpenses = expenses.filter(item => item.id !== id)
+    await AsyncStorage.setItem('expenses', JSON.stringify(remainingExpenses))
+    alert('Deleted')
+    setExpenses(remainingExpenses)
+  }
 
   return (
     <View style={{ flex: 1, backgroundColor: 'honeydew' }}>
@@ -14,8 +43,19 @@ export default function Index() {
           <Text style={styles.headerText3}>Set a monthly budget in Summary to see your daily limit</Text>
         </View>
 
-        <View style={{ padding: 15 }}>
+        {expenses.length === 0 && <View style={{ padding: 15 }}>
           <Text style={{ color: 'grey', textAlign: 'center', fontSize: 18 }}>No expenses yet. Tap "Add expenses" to log your first one</Text>
+        </View>
+        }
+
+        <View>
+          <FlatList
+            data={expenses}
+            renderItem={({ item }) =>
+              <ExpenseCard item={item} handleDeleteExpense={handleDeleteExpense} />
+            }
+            keyExtractor={item => item.id}
+          />
         </View>
 
         <View>
