@@ -1,12 +1,10 @@
+import { router } from "expo-router";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function Index() {
+
   return (
     <View style={{ flex: 1, backgroundColor: 'honeydew' }}>
-
-      <View style={styles.nameContainer}>
-        <Text style={styles.appName}>Pocket Log</Text>
-      </View>
 
       <View style={styles.mainBody}>
 
@@ -21,7 +19,7 @@ export default function Index() {
         </View>
 
         <View>
-          <TouchableOpacity style={styles.Btn1}>
+          <TouchableOpacity style={styles.Btn1} onPress={() => router.push('/add-expense')}>
             <Text style={styles.BtnText}>Add expenses</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.Btn2}>
@@ -36,15 +34,6 @@ export default function Index() {
 }
 
 const styles = StyleSheet.create({
-  appName: {
-    fontSize: 22,
-    fontWeight: '600',
-    paddingVertical: 10,
-    paddingHorizontal: 10,
-  },
-  nameContainer: {
-    backgroundColor: 'darkseagreen'
-  },
   header: {
     backgroundColor: 'darkseagreen',
     padding: 15,
