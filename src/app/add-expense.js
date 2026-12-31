@@ -18,16 +18,12 @@ export default function AddExpenseScreen() {
   }
 
   const handleSaveExpense = async () => {
-    if (!formData.expense.trim()) {
-      setInputValidation('expense')
+    if (!formData.expense.trim() || !formData.price.trim()) {
+      alert('All Input fields required')
       return
     }
-    if (!formData.price.trim()) {
-      setInputValidation('price')
-      return
-    }
-    if (!formData.category.trim()) {
-      setcategoryValidation(true)
+    if ((!formData.category.trim())) {
+      alert('Category required')
       return
     }
     try {
@@ -50,25 +46,17 @@ export default function AddExpenseScreen() {
       await AsyncStorage.setItem('expenses', JSON.stringify(updatedList))
       alert('Saved')
       router.push('/')
-
-    } catch (error) {
-      console.log('Error saving expense', error)
-      alert('Try again')
-    } finally {
       setFormData({
         expense: '',
         price: '',
         category: ''
       })
+
+    } catch (error) {
+      console.log('Error saving expense', error)
+      alert('Try again')
     }
   }
-
-  useEffect(() => {
-    if (formData.expense.trim() || formData.price.trim() || formData.category.trim()) {
-      setInputValidation('')
-      setcategoryValidation(false)
-    }
-  }, [formData])
 
 
   const categories = ['Food', 'Transport', 'Study', 'Mobile', 'Fun', 'Other']
