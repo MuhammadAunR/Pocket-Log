@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
 import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
-import { useExpenses } from "./context/ExpenseProvider";
+import { useExpenses } from "../context/ExpenseProvider";
 
 export default function Settings() {
 

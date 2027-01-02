@@ -1,5 +1,5 @@
 import { Stack } from "expo-router";
-import { ExpenseProvider } from './context/ExpenseProvider'
+import { ExpenseProvider } from '../context/ExpenseProvider';
 
 export default function RootLayout() {
   return (
@@ -28,7 +28,7 @@ export default function RootLayout() {
             headerTitleStyle: { fontWeight: "600" },
           }}
         />
-      </Stack>;
+      </Stack>
     </ExpenseProvider>
   )
 }
