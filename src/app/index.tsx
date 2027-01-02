@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import ExpenseCard from '../../components/ExpenseCard';
 
@@ -34,6 +34,12 @@ export default function Index() {
     setExpenses(remainingExpenses)
   }
 
+  const totalExpenses = expenses.reduce(
+    (acc, curr) => acc + (Number(curr.price) || 0),
+    0
+  );
+
+
   return (
     <View style={{ flex: 1, backgroundColor: 'honeydew' }}>
 
@@ -41,7 +47,7 @@ export default function Index() {
 
         <View style={styles.header}>
           <Text style={styles.headerText1}>Spent this month</Text>
-          <Text style={styles.headerText2}>Rs. 0</Text>
+          <Text style={styles.headerText2}>Rs. {totalExpenses}</Text>
           <Text style={styles.headerText3}>Set a monthly budget in Summary to see your daily limit</Text>
         </View>
 
