@@ -16,5 +16,14 @@ export default function RootLayout() {
         headerTitleStyle: { fontWeight: "600" },
       }}
     />
+    <Stack.Screen
+      name="settings"
+      options={{
+        headerShown: true,
+        title: "Settings",
+        headerStyle: { backgroundColor: "darkseagreen" },
+        headerTitleStyle: { fontWeight: "600" },
+      }}
+    />
   </Stack>;
 }

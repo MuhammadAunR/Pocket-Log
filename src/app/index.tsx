@@ -48,7 +48,7 @@ export default function Index() {
         <View style={styles.header}>
           <Text style={styles.headerText1}>Spent this month</Text>
           <Text style={styles.headerText2}>Rs. {totalExpenses}</Text>
-          <Text style={styles.headerText3}>Set a monthly budget in Summary to see your daily limit</Text>
+          <Text style={styles.headerText3}>Set a monthly budget in Settings to see your daily limit</Text>
         </View>
 
         {expenses.length === 0 && <View style={{ padding: 15 }}>
@@ -70,8 +70,8 @@ export default function Index() {
           <TouchableOpacity style={styles.Btn1} onPress={() => router.push('/add-expense')}>
             <Text style={styles.BtnText}>Add expenses</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.Btn2}>
-            <Text style={styles.BtnText}>Summery and budget</Text>
+          <TouchableOpacity style={styles.Btn2} onPress={() => router.push('/settings')}>
+            <Text style={styles.BtnText}>Settings</Text>
           </TouchableOpacity>
         </View>
 
