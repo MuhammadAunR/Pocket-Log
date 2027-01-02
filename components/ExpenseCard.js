@@ -6,7 +6,10 @@ export default function ExpenseCard({ item, handleDeleteExpense }) {
         <View style={styles.container}>
             <View style={{ gap: 5 }}>
                 <Text style={{ fontSize: 18, fontWeight: "500" }}>{item.expense}</Text>
-                <Text style={{ fontSize: 16 }}>{item.category}</Text>
+                <View style={{ flexDirection: 'row', gap: 5 }}>
+                    <Text style={{ fontSize: 16 }}>{item.category} -</Text>
+                    <Text style={{ fontSize: 16 }}>{item.date}</Text>
+                </View>
             </View>
             <View style={{ alignItems: 'flex-end', gap: 5 }}>
                 <Text style={{ fontSize: 18, fontWeight: "500" }}>Rs. {item.price}</Text>
