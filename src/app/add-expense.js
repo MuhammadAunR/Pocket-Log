@@ -5,8 +5,6 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function AddExpenseScreen() {
 
-  const [inputValidation, setInputValidation] = useState('')
-  const [categoryValidation, setcategoryValidation] = useState(false)
   const [formData, setFormData] = useState({
     expense: '',
     price: '',
@@ -71,7 +69,6 @@ export default function AddExpenseScreen() {
           value={formData.expense || ''}
           onChangeText={(text) => setFormData({ ...formData, expense: text })}
           placeholder='e.g. Canteen lunch' />
-        {inputValidation.trim() === 'expense' && <Text style={styles.errorText}>Input required</Text>}
       </View>
 
       <View style={styles.textContainer}>
@@ -82,7 +79,6 @@ export default function AddExpenseScreen() {
           onChangeText={(text) => setFormData({ ...formData, price: text })}
           placeholder='e.g. 250'
           keyboardType='numeric' />
-        {inputValidation.trim() === 'price' && <Text style={styles.errorText}>Input required</Text>}
       </View>
 
       <View style={styles.textContainer}>
@@ -99,7 +95,6 @@ export default function AddExpenseScreen() {
             )
           })}
         </View>
-        {categoryValidation && <Text style={styles.errorText}>Category required</Text>}
       </View>
 
       <TouchableOpacity style={styles.Btn} onPress={handleSaveExpense}>
@@ -160,10 +155,4 @@ const styles = StyleSheet.create({
     fontWeight: "500",
     textAlign: 'center'
   },
-  errorText: {
-    fontSize: 14,
-    fontWeight: "500",
-    color: 'red',
-    paddingHorizontal: 10,
-  }
 });
