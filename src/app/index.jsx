@@ -1,38 +1,27 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { router, useFocusEffect } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
-import { FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { router } from "expo-router";
+import { Alert, FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import ExpenseCard from '../../components/ExpenseCard';
+import { useExpenses } from "./context/ExpenseProvider";
 
 export default function Index() {
 
-  const [expenses, setExpenses] = useState<any[]>([])
+  const { expenses, setExpenses } = useExpenses()
 
-  useFocusEffect(
-    useCallback(() => {
-      const loadExpenses = async () => {
-        try {
-          const savedData = await AsyncStorage.getItem("expenses");
-          if (savedData) {
-            setExpenses(JSON.parse(savedData));
-          }
-        } catch (error) {
-          console.log("Error loading data:", error);
-        }
-      };
-
-      loadExpenses();
-    }, [])
-  );
-
-  const handleDeleteExpense = async (id: string) => {
-    const confirmation = window.confirm('Are you sure to delete?')
-    if (!confirmation) return
-    const remainingExpenses = expenses.filter(item => item.id !== id)
-    await AsyncStorage.setItem('expenses', JSON.stringify(remainingExpenses))
-    alert('Deleted')
-    setExpenses(remainingExpenses)
-  }
+  const handleDeleteExpense = (id) => {
+    Alert.alert("Delete Expense", "Are you sure you want to delete?", [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Delete",
+        style: "destructive",
+        onPress: async () => {
+          const remainingExpenses = expenses.filter((item) => item.id !== id);
+          await AsyncStorage.setItem("expenses", JSON.stringify(remainingExpenses));
+          setExpenses(remainingExpenses);
+        },
+      },
+    ]);
+  };
 
   const totalExpenses = expenses.reduce(
     (acc, curr) => acc + (Number(curr.price) || 0),
