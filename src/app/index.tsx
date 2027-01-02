@@ -26,6 +26,8 @@ export default function Index() {
   );
 
   const handleDeleteExpense = async (id: string) => {
+    const confirmation = window.confirm('Are you sure to delete?')
+    if (!confirmation) return
     const remainingExpenses = expenses.filter(item => item.id !== id)
     await AsyncStorage.setItem('expenses', JSON.stringify(remainingExpenses))
     alert('Deleted')
@@ -48,7 +50,7 @@ export default function Index() {
         </View>
         }
 
-        <View>
+        <View style={{ flex: 1 }}>
           <FlatList
             data={expenses}
             renderItem={({ item }) =>
