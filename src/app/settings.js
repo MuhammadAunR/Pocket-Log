@@ -12,6 +12,10 @@ export default function Settings() {
             alert('Input field required.')
             return
         }
+        if (Number(budget) < 0 || Number(budget) === 0) {
+            alert('Invalid budget')
+            return
+        }
         try {
             await AsyncStorage.setItem('budget', JSON.stringify(budget))
             setStored(budget)

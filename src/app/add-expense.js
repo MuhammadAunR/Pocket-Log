@@ -20,6 +20,10 @@ export default function AddExpenseScreen() {
       alert('All Input fields required')
       return
     }
+    if (formData.price < 0) {
+      alert('Invalid price')
+      return
+    }
     if ((!formData.category.trim())) {
       alert('Category required')
       return
@@ -82,7 +86,7 @@ export default function AddExpenseScreen() {
       </View>
 
       <View style={styles.textContainer}>
-        <Text style={{ fontSize: 18, fontWeight: '500' }}>Cateogry</Text>
+        <Text style={{ fontSize: 18, fontWeight: '500' }}>Category</Text>
         <View style={styles.categoryTextContainer}>
           {categories.map(cat => {
             return (
